@@ -1,0 +1,5 @@
+# Core library is standard-library only.
+# These are only needed to regenerate the benchmark charts
+# (scripts/run_experiment.py).
+numpy>=1.24
+matplotlib>=3.7

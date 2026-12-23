@@ -1,0 +1,278 @@
+{
+  "disclaimer": "Synthetic benchmark: seeded generated keys, wall-clock timings on one machine. Absolute numbers vary by hardware; ratios between structures are the meaningful signal. Memory is shallow sys.getsizeof accounting excluding values.",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  },
+  "oracle_correctness": [
+    {
+      "operations": 30000,
+      "seed": 1234,
+      "final_size": 5543,
+      "operation_counts": {
+        "insert": 7826,
+        "overwrite": 4840,
+        "delete_hit": 2283,
+        "delete_miss": 3668,
+        "search_hit": 1784,
+        "search_miss": 2945,
+        "prefix_scan": 2409,
+        "range_scan": 2155,
+        "longest_prefix_match": 1933,
+        "full_iteration_check": 157
+      },
+      "mismatches": 0
+    },
+    {
+      "operations": 30000,
+      "seed": 99,
+      "final_size": 5443,
+      "operation_counts": {
+        "insert": 7781,
+        "overwrite": 4824,
+        "delete_hit": 2338,
+        "delete_miss": 3637,
+        "search_hit": 1759,
+        "search_miss": 3029,
+        "prefix_scan": 2493,
+        "range_scan": 2058,
+        "longest_prefix_match": 1920,
+        "full_iteration_check": 161
+      },
+      "mismatches": 0
+    }
+  ],
+  "benchmarks": {
+    "n": 100000,
+    "seed": 42,
+    "key_family": "prefix-heavy multi-tenant keys, e.g. tenant-042/region-ap-south/svc-auth/key-000123",
+    "mean_key_length_bytes": 47.07,
+    "insert_random_order": {
+      "art": {
+        "ops": 100000,
+        "seconds": 1.442764,
+        "ops_per_second": 69311,
+        "ns_per_op": 14428
+      },
+      "dict": {
+        "ops": 100000,
+        "seconds": 0.088807,
+        "ops_per_second": 1126034,
+        "ns_per_op": 888
+      },
+      "sorted_list": {
+        "ops": 100000,
+        "seconds": 2.375653,
+        "ops_per_second": 42094,
+        "ns_per_op": 23757
+      },
+      "naive_trie": {
+        "ops": 100000,
+        "seconds": 2.054186,
+        "ops_per_second": 48681,
+        "ns_per_op": 20542
+      }
+    },
+    "bulk_load_sorted": {
+      "art": {
+        "ops": 100000,
+        "seconds": 0.772592,
+        "ops_per_second": 129434,
+        "ns_per_op": 7726
+      },
+      "dict": {
+        "ops": 100000,
+        "seconds": 0.020688,
+        "ops_per_second": 4833716,
+        "ns_per_op": 207
+      },
+      "sorted_list": {
+        "ops": 100000,
+        "seconds": 0.048551,
+        "ops_per_second": 2059706,
+        "ns_per_op": 486
+      }
+    },
+    "lookup_hit": {
+      "art": {
+        "ops": 100000,
+        "seconds": 0.369835,
+        "ops_per_second": 270391,
+        "ns_per_op": 3698
+      },
+      "dict": {
+        "ops": 100000,
+        "seconds": 0.021252,
+        "ops_per_second": 4705480,
+        "ns_per_op": 213
+      },
+      "sorted_list": {
+        "ops": 100000,
+        "seconds": 0.108788,
+        "ops_per_second": 919219,
+        "ns_per_op": 1088
+      },
+      "naive_trie": {
+        "ops": 100000,
+        "seconds": 0.461191,
+        "ops_per_second": 216830,
+        "ns_per_op": 4612
+      }
+    },
+    "lookup_miss": {
+      "art": {
+        "ops": 10000,
+        "seconds": 0.003283,
+        "ops_per_second": 3045967,
+        "ns_per_op": 328
+      },
+      "dict": {
+        "ops": 10000,
+        "seconds": 0.002256,
+        "ops_per_second": 4432398,
+        "ns_per_op": 226
+      },
+      "sorted_list": {
+        "ops": 10000,
+        "seconds": 0.003958,
+        "ops_per_second": 2526781,
+        "ns_per_op": 396
+      },
+      "naive_trie": {
+        "ops": 10000,
+        "seconds": 0.00568,
+        "ops_per_second": 1760593,
+        "ns_per_op": 568
+      }
+    },
+    "delete_all_random_order": {
+      "art": {
+        "ops": 100000,
+        "seconds": 0.739727,
+        "ops_per_second": 135185,
+        "ns_per_op": 7397
+      },
+      "dict": {
+        "ops": 100000,
+        "seconds": 0.015392,
+        "ops_per_second": 6496675,
+        "ns_per_op": 154
+      },
+      "sorted_list": {
+        "ops": 100000,
+        "seconds": 0.961906,
+        "ops_per_second": 103960,
+        "ns_per_op": 9619
+      },
+      "naive_trie": {
+        "ops": 100000,
+        "seconds": 0.798458,
+        "ops_per_second": 125241,
+        "ns_per_op": 7985
+      }
+    },
+    "prefix_scan": {
+      "prefix": "tenant-042/",
+      "matches": 1000,
+      "repeats_averaged": {
+        "art": 200,
+        "dict": 20,
+        "sorted_list": 200,
+        "naive_trie": 200
+      },
+      "seconds_per_scan": {
+        "art": 0.00039,
+        "dict": 0.01008,
+        "sorted_list": 0.00012,
+        "naive_trie": 0.002916
+      },
+      "microseconds_per_scan": {
+        "art": 389.7,
+        "dict": 10080.5,
+        "sorted_list": 120.3,
+        "naive_trie": 2916.0
+      }
+    },
+    "range_scan": {
+      "lo": "tenant-040/",
+      "hi": "tenant-045/",
+      "matches": 5000,
+      "microseconds_per_scan": {
+        "art": 6957.9,
+        "sorted_list": 725.3,
+        "dict": 8956.0
+      }
+    },
+    "memory_bytes_excluding_values": {
+      "art": 24930763,
+      "dict": 13249708,
+      "sorted_list": 9608716,
+      "naive_trie": 112610696
+    },
+    "memory_bytes_per_key_excluding_values": {
+      "art": 249.31,
+      "dict": 132.5,
+      "sorted_list": 96.09,
+      "naive_trie": 1126.11
+    },
+    "art_structure": {
+      "size": 100000,
+      "leaf_count": 100000,
+      "inner_nodes": 41172,
+      "node_counts": {
+        "Node4": 33757,
+        "Node16": 7415,
+        "Node48": 0,
+        "Node256": 0
+      },
+      "compressed_prefix_bytes": 38683,
+      "max_branch_depth": 8,
+      "mean_leaf_depth": 6.61729,
+      "memory_bytes_excluding_values": 24930763,
+      "bytes_per_key_excluding_values": 249.30763
+    },
+    "naive_trie_node_count": 457211,
+    "lookup_latency_vs_n": [
+      {
+        "n": 1000,
+        "probe_ops": 20000,
+        "art_ns_per_lookup": 1960,
+        "dict_ns_per_lookup": 40,
+        "sorted_list_ns_per_lookup": 500,
+        "naive_trie_ns_per_lookup": 2952
+      },
+      {
+        "n": 10000,
+        "probe_ops": 20000,
+        "art_ns_per_lookup": 2542,
+        "dict_ns_per_lookup": 61,
+        "sorted_list_ns_per_lookup": 613,
+        "naive_trie_ns_per_lookup": 3561
+      },
+      {
+        "n": 50000,
+        "probe_ops": 20000,
+        "art_ns_per_lookup": 3137,
+        "dict_ns_per_lookup": 108,
+        "sorted_list_ns_per_lookup": 676,
+        "naive_trie_ns_per_lookup": 3188
+      },
+      {
+        "n": 100000,
+        "probe_ops": 20000,
+        "art_ns_per_lookup": 3077,
+        "dict_ns_per_lookup": 134,
+        "sorted_list_ns_per_lookup": 650,
+        "naive_trie_ns_per_lookup": 3108
+      }
+    ]
+  },
+  "persistence": {
+    "entries": 100000,
+    "serialised_bytes": 5498524,
+    "bytes_per_entry": 54.99,
+    "dump_seconds": 0.2145,
+    "load_seconds": 0.6609,
+    "roundtrip_verified": true
+  }
+}
